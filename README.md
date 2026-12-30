@@ -1,18 +1,23 @@
 # Employees
 
-## Technologies
-* .NET Core 3.1
-* ASP.NET Core 3.1
-* MongoDb
-* Angular 8
-* AutoMapper
+An employee application with an Angular frontend, an ASP.NET Core API and MongoDB. The code includes employee and position models, API endpoints, and UI components for listing and adding records.
 
-## Getting Started
+## Stack and structure
 
-1. Install the [.NET Core SDK](https://dotnet.microsoft.com/download) version 3.1
-2. Install the [Node.js LTS](https://nodejs.org/en/) version 12.14.0
-3. Install the [MongoDb](https://www.mongodb.com/try) and run it on default port 27017.
-Create database `EmployeesDb`
-4. Navigate to `/WebApi/Web` and open employeesApp.sln in Visual Studio or Rider and run the project. 
-If you done it succesfully, you will see Swagger page on (http://localhost:5000/swagger/index.html)
-5. Navigate to `/Client` and run `npm i`, then `ng serve` to launch the client part. Navigate to (http://localhost:4200);
+- [`Client/`](Client): Angular 8 frontend.
+- [`WebApi/Web/`](WebApi/Web): ASP.NET Core 3.1 API, with Swagger.
+- [`WebApi/`](WebApi): services, models and MongoDB repositories.
+
+## Run locally
+
+The original setup uses .NET Core SDK 3.1, Node.js 12.14.0 and MongoDB. Start MongoDB on its default port, 27017, and create an `EmployeesDb` database. Open [`WebApi/employeesApp.sln`](WebApi/employeesApp.sln) in Visual Studio or Rider and run the web project. Its launch profile uses `http://localhost:5000`; Swagger is at `http://localhost:5000/swagger/index.html`.
+
+In a second terminal, start the frontend:
+
+```sh
+cd Client
+npm install
+npm start
+```
+
+Then visit `http://localhost:4200/`. These instructions come from the original project setup and launch profile. This older stack and its setup have not been retested recently.
